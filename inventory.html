@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple Shop and Inventory</title>
+  <style>
+    .menu{
+      width: 90%;
+      height: 95vh;
+      background: black;
+      border-radius: 10px;
+      border: 5px solid brown;
+      justify-self: center;
+      position: relative;
+    }
+    .menu-hidden{display: none;}
+    
+    #shop-header{
+      width: 100%;
+      height: 10%;
+      color: white;
+      display: flex;
+      justify-content: space-evenly; 
+      border-bottom: 3px solid brown;
+    }
+    #inventory-div{
+      width: 15%;
+      height: 9%;
+      border: 3px solid brown;
+      text-align: center;
+      position: absolute;
+      left: 0px;
+    }
+    #shop-panel{
+      height: 90%;
+      display: flex;
+      flex-direction: column;
+    }
+    .shop-section{
+      height: 33%;
+      color: white;
+      border: 3px solid brown;
+      padding: 0px;
+    }
+    .section-header{margin: 0px;}
+    #coins-display{position: absolute;right: 10px;}
+    #coins-value{color: gold;}
+    .shop-card{
+      width: 10%;
+      height: 60%;
+      margin-left: 10px;
+      border-radius: 5px;
+      border: 2px solid brown;
+      background: white;
+      position: relative;
+      color: black;
+      font-weight: bold;
+      align-items: center;
+      display: inline-block;
+    }
+    .buy-btn{
+      width: 90%;
+      border-radius: 5px;
+      border: none;
+      background: brown;
+      position: absolute;
+      bottom: 5px;
+      left: 5px;
+      font-weight: bold;
+      font-size: 1.1em;
+    }
+    .buy-btn:hover{background: gold;}
+    .icon{
+      font-size: 2em;
+      justify-self: center;
+      left: 30%;
+    }
+    .item-name{justify-self: center;}
+    .item-price{justify-self: center;}
+    .hide{display: none;}
+    #pop-up{
+      background: brown;
+      color: white;
+      border: 3px solid gold;
+      border-radius: 10px;
+      width: 50%;
+      height: 8%;
+      position: absolute;
+      bottom: 50%;
+      left: 25%;
+      font-size: 2em;
+      text-align: center;
+    }
+    #inventory-header{
+      width: 100%;
+      height: 10%;
+      color: white;
+      display: flex;
+      justify-content: space-evenly; 
+      border-bottom: 3px solid brown;
+    }
+    #shop-div{
+      width: 15%;
+      height: 9%;
+      border: 3px solid brown;
+      text-align: center;
+      position: absolute;
+      left: 0px;
+    }
+    #top-section{
+      width: 100%;
+      height: 10%;
+      color: white;
+      background: brown;
+      display: flex;
+      justify-content: space-evenly; 
+      border-bottom: 3px solid brown;
+    }
+    #items-number{
+      
+    }
+    #item-tabs{
+      width: 100%%;
+      height: 6%;
+      background: brown;
+      display: flex;
+      justify-content: space-evenly; 
+    }
+    .tab{
+      color: lightgrey;
+      font-size: 1.5em;
+      font-weight: bold;
+      align-items: center;
+    }
+    .tab-selected{
+      color: white;
+      font-size: 1.5em;
+      font-weight: bold;
+      align-items: center;
+      border-bottom: 5px solid red;
+    }
+    .tab:hover{color: white;}
+    .inventory-panel{
+      width: 60%;
+      height: 72%;
+      border-right: 10px solid brown;
+    }
+    #description-panel{
+      width: 39%;
+      height: 72%;
+      position: absolute;
+      bottom: 0px;
+      right: 0px;
+    
+    }
+    .inventory-card{
+      width: 20%;
+      height: 30%;
+      border-radius: 5px;
+      background: white;
+      position: relative;
+      color: black;
+      font-weight: bold;
+      align-items: center;
+      margin: 10px;
+      display: inline-block;
+    }
+    .inventory-card-selected{
+      width: 20%;
+      height: 30%;
+      border-radius: 5px;
+      background: white;
+      position: relative;
+      color: black;
+      font-weight: bold;
+      align-items: center;
+      margin: 10px;
+      display: inline-block;
+      border: 3px solid brown;
+    }
+    .inven-item-icon{
+      font-size: 5em;
+      justify-self: center;
+      left: 30%;      
+    }
+    .item-amount{
+      font-size: 1.5em;
+    }
+    #description-card{
+      padding: 10px;
+      width: 70%;
+      height: 90%;
+      border-radius: 20px;
+      border: 2px solid;
+      background: white;
+      position: relative;
+      color: black;
+      font-weight: bold;
+      align-items: center;
+      margin: 10px;
+      justify-self: center;
+    }
+    #desc-item-icon{
+      font-size: 6em;
+      justify-self: center;
+      left: 30%;      
+    }
+    #desc-item-name{
+      justify-self: center;
+      font-size: 1.5em;
+    }
+    .desc-info{
+      color: brown;
+      font-size: 1em;
+
+    }
+    #description-card h2{
+      margin-bottom: 5px;
+      margin-top: 5px;
+    }
+    #description-card button{
+      font-size: 1.5em;
+      border: 2px solid black;
+      border-radius: 5px;
+      background: red;
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="menu-hidden" id="shop-menu">
+    <div id="shop-header">
+      <div class="" id="inventory-div"><h2>Inventory</h2></div>
+      <h1>SHOP</h1>
+      <div id="coins-display"><h1><span id="coins-value">10000 </span> Coins 💰</h1></div>
+    </div>
+    <div id="shop-panel">
+      <div class="shop-section" id="weapon-section">
+        <div class="section-header"><h3>Weapons</h3></div>
+      </div>
+      <div class="shop-section" id="powerup-section">
+        <div class="section-header"><h3>Power Up</h3></div>
+      </div>
+      <div class="shop-section" id="outfit-section">
+        <div class="section-header"><h3>Outfits</h3></div>
+      </div>
+    </div>
+    <div>
+      <div class="hide" id="pop-up">Item succesfully purchased</div>
+    </div>
+  </div>
+  <div class="menu" id="inventory-menu">
+    <div id="inventory-header">
+      <div id="shop-div"><h2>SHOP</h2></div>
+      <h1>INVENTORY</h1>
+    </div>
+    <div id="top-section">
+      <div><h2>Total Items: <span id="items-number">0</span></h2></div>
+    </div>
+    <div id="item-tabs">
+      <div class="tab-selected">Weapons</div>
+      <div class="tab">Power Ups</div>
+      <div class="tab">Outfits</div>
+    </div>
+    <div class="inventory-panel" id="weapons-panel">
+      <div class="inventory-card">
+        
+      </div>
+      <div class="inventory-card">
+      </div>
+    </div>
+    <div class="hide" id="powerups-panel">
+      
+    </div>
+    <div class="hide" id="outfits-panel">
+      
+    </div>
+    <div id="description-panel">
+      <div id="description-card">
+
+      </div>
+    </div>
+  </div>
+  
+  <script>
+  
+  //------DOM ELEMENTS
+  let shopMenu = document.getElementById("shop-menu")
+  let inventoryMenu = document.getElementById("inventory-menu")
+  let weaponSection = document.getElementById("weapon-section")
+  let powerupSection = document.getElementById("powerup-section")
+  let outfitSection = document.getElementById("outfit-section")
+  
+  
+  //----------VARIABLES AND ARRAYS
+  let inventory = []
+  let coins = 10000
+  let selectedCard
+  
+  // CLASSES AND OBJECTS
+  class Item{
+    constructor(name,itemtype,price,icon){
+      this.name = name
+      this.itemtype = itemtype
+      this.price = price
+      this.icon = icon
+    }
+  }
+  class Weapon extends Item{
+    constructor(name,itemtype,price,icon,damage){
+      super(name,itemtype,price,icon)
+      this.damage = damage
+    }
+  }
+  class PowerUp extends Item{
+    constructor(name,itemtype,price,icon,effectduration){
+      super(name,itemtype,price,icon)
+      this.effectduration = effectduration
+    }
+  }
+  class Outfit extends Item{
+    constructor(name,itemtype,price,icon,specialeffect){
+      super(name,itemtype,price,icon)
+      this.specialeffect = specialeffect
+    }
+  }
+  
+  // ------FUNCTIONS
+  //----- SHOP CARD CREATION FUNCTIONS
+  
+  console.log("hello")
+  function shopCardsFunc(icon,name,price,itemtype,specialproperty){
+    let card = document.createElement('div')
+    card.className = "shop-card"
+    card.innerHTML = `
+      <div class="icon">${icon}</div>
+      <div class="item-name">${name}</div>
+      <div class="item-price">${price} coins</div>
+      <button class="buy-btn">BUY</button>
+    `;
+    card.dataset.itemtype = itemtype
+    card.dataset.price = price
+    card.dataset.specialproperty = specialproperty
+    card.dataset.icon = icon
+    
+    if(itemtype.toLowerCase()=="weapon")
+      weaponSection.append(card)
+    if(itemtype.toLowerCase() == "powerup")
+      powerupSection.append(card)      
+    if(itemtype.toLowerCase() == "outfit")
+      outfitSection.append(card)
+  }
+
+  function createShopCardsFunc(){
+    shopCardsFunc("🔫","Pistol",500,"weapon",10)
+    shopCardsFunc("🪓","Axe",500,"weapon",15)
+    shopCardsFunc("🪃","Boomerang",500,"weapon",3)
+    shopCardsFunc("🔪","knife",500,"weapon",10)
+    shopCardsFunc("🪢","Sling Shot",500,"weapon",3)
+    shopCardsFunc("🔨","Hammer",500,"weapon",20)
+    
+    shopCardsFunc("💪","Strength",300,"powerup",5000)
+    shopCardsFunc("🫈","Size",300,"powerup",10000)
+    shopCardsFunc("🐎","Speed",300,"powerup",15000)
+    shopCardsFunc("🔰","Defense",300,"powerup",15000)
+    shopCardsFunc("🥷","Attack",300,"powerup",10000)
+    shopCardsFunc("🤖","Auto Aim",300,"powerup",20000)
+    
+    shopCardsFunc("🥾","Boots",300,"outfit","speed boost")
+    shopCardsFunc("🎽","Vest",300,"outfit","defense boost")
+    shopCardsFunc("🧥","Jacket",300,"outfit","strength")
+    shopCardsFunc("🎩","hat",300,"outfit","attack")
+    shopCardsFunc("🎒","Bag",300,"outfit","defense boost")
+    shopCardsFunc("👑","Crown",300,"outfit","attack boost")
+    shopCardsFunc("👓","Glasses",300,"outfit","Aim boost")
+    shopCardsFunc("👖","Trouser",300,"outfit","size boost")
+  }
+  //----------BUY BUTTONS/PURCHASE FUNCTIONS
+  
+  function buyItemFunc(ItemClass,itemname,itemtype,itemprice,itemicon,itemspecialproperty){
+    let item
+    if(coins>=500 && itemtype.toLowerCase()=="weapon"){
+      item = new ItemClass(itemname,itemtype,itemprice,itemicon,itemspecialproperty)
+    }  
+    else if (coins >= 400 && itemtype.toLowerCase() == "powerup"){
+      item = new ItemClass(itemname, itemtype, itemprice,itemicon, itemspecialproperty)
+    }
+      
+    else if (coins >= 500 && itemtype.toLowerCase() == "outfit"){
+      item = new ItemClass(itemname, itemtype, itemprice, itemicon,itemspecialproperty)
+    }
+    else 
+      popupFunc("Not enough coins!")
+    if(item){
+      coins -= item.price
+      inventory.push(item)
+      popupFunc(`${itemname} succesfully purchased!`)
+      document.getElementById("coins-value").textContent = coins
+      document.getElementById("items-number").textContent = inventory.length
+    }  
+    createInventoryCardsFunc()
+  }
+  function buttonsFunc(){
+    document.querySelectorAll(".buy-btn").forEach(btn =>{
+      btn.addEventListener("click",()=>{
+        let card = btn.closest(".shop-card")
+        let name = card.querySelector(".item-name").textContent
+        let itemtype = card.dataset.itemtype
+        let price = Number(card.dataset.price)
+        let specialproperty = card.dataset.specialproperty
+        let icon = card.dataset.icon
+        
+        let ItemClass = itemtype ==="weapon" ? Weapon : itemtype === "powerup" ? PowerUp : Outfit
+        
+        buyItemFunc(ItemClass,name,itemtype,price,icon,specialproperty)
+        console.log(inventory)
+      })
+    })
+  }
+  
+  //--------SHOP POP-UP FUNCTION
+  let popuptimeout
+  function popupFunc(text){
+    document.getElementById("pop-up").className = ""
+    document.getElementById("pop-up").textContent = text
+    popuptimeout = setTimeout(()=>{
+      document.getElementById("pop-up").className = "hide"},2000)
+  }
+  //-----INVENTORY BTM
+  document.getElementById("inventory-div").addEventListener("click",()=>{
+    shopMenu.className = "menu-hidden"
+    inventoryMenu.className = "menu"
+  })
+  //------SHOP BTN
+  document.getElementById("shop-div").addEventListener("click", () => {
+    inventoryMenu.className = "menu-hidden"
+    shopMenu.className = "menu"
+  })  
+  
+  //----------INVENTORY CARDS CREATIONS
+  function inventoryCardsFunc(item,itemAount){
+    let card = document.createElement('div')
+    card.className = "inventory-card"
+    card.innerHTML = `
+      <div class="inven-item-icon"> ${item.icon}</div>
+      <div class="item-amount">x${itemAount}</div>      
+    `
+    card.dataset.id = item.name
+    
+    if (item.itemtype.toLowerCase() == "weapon")
+      document.getElementById("weapons-panel").append(card)
+    if (item.itemtype.toLowerCase() == "powerup")
+      document.getElementById("powerups-panel").append(card)
+    if (item.itemtype.toLowerCase() == "outfit")
+      document.getElementById("outfits-panel").append(card)
+  }
+  
+  function descriptionCardFunc(item,amount){
+    let card = document.getElementById("description-card")
+    if(!selectedCard){
+      card.className = "hide"
+    }
+    
+  let specialproperty
+  let propertyvalue
+  if(item.itemtype.toLowerCase() == "weapon"){
+    specialproperty = "Damage"
+    propertyvalue = item.damage
+  }
+  else if(item.itemtype.toLowerCase() == "powerup"){
+    specialproperty = "Effect Duration"
+    propertyvalue = item.effectduration + " ms"
+  }
+  else if(item.itemtype.toLowerCase() == "outfit"){
+    specialproperty = "Special Effect"
+    propertyvalue = item.specialeffect
+  }
+    
+    card.innerHTML = `
+      <div id="desc-item-icon">${item.icon}</div>
+      <div id="desc-item-name">${item.name}</div>
+      <h2>Info</h2>
+      <div class="desc-info"> Name : ${item.name}</div>
+      <div class="desc-info"> Type : ${item.itemtype}</div>
+      <div class="desc-info"> ${specialproperty} : ${propertyvalue}</div>
+      <div class="desc-info"> Shop Price : ${item.price} coins</div>
+      <div class="desc-info"> Sell Price : ${Math.floor(item.price*0.7)} coins</div>
+      <div class="desc-info" id="desc-item-amount"> Amount : ${amount}</div>
+      <button class="desc-btn" id="equip-btn">Equip</button>
+      <button class="desc-btn" id="sell-btn">Sell</button>    
+    `
+    
+  }
+  //--------INVENTORY CARDS FUNCTIONS
+  function selectedCardFunc(){
+    document.querySelectorAll(".inventory-card").forEach(card=>{
+      card.addEventListener("click",()=>{
+        selectedCard = card.dataset.id
+        let item = inventory.find(i=>i.name==selectedCard)
+        let itemAmount = inventory.filter(i=>i.name==selectedCard).length
+        descriptionCardFunc(item,itemAmount)
+      })
+    })
+  }
+  function createInventoryCardsFunc(){
+    document.getElementById("weapons-panel").innerHTML = " "
+    document.getElementById("powerups-panel").innerHTML = " "
+    document.getElementById("outfits-panel").innerHTML = " "
+    
+    let itemNames = [...new Set(inventory.map(i=>i.name))]
+    
+    itemNames.forEach(name=>{
+      let item = inventory.find(i=>i.name==name)
+      let itemAmount = inventory.filter(i=>i.name==name).length
+      inventoryCardsFunc(item,itemAmount)
+    })
+    selectedCardFunc()
+  }
+  
+  //----------INVENTORY PANEL FUNCTION
+  function inventoryPanelFunc(){
+    document.querySelectorAll(".tab, .tab-selected").forEach(tab=>{
+      tab.addEventListener("click",()=>{
+        document.querySelectorAll(".tab, .tab-selected").forEach(t =>{t.className = "tab"})
+        
+        tab.className = "tab-selected"
+        document.getElementById("weapons-panel").className = "hide"
+        document.getElementById("powerups-panel").className = "hide"
+        document.getElementById("outfits-panel").className = "hide" 
+        
+        tab.textContent.trim() == "Weapons" ? document.getElementById("weapons-panel").className = "inventory-panel" : tab.textContent.trim() == "Power Ups" ? document.getElementById("powerups-panel").className = "inventory-panel" : document.getElementById("outfits-panel").className = "inventory-panel"
+      })
+    })
+  }
+  
+  createShopCardsFunc()
+  buttonsFunc()
+  
+  createInventoryCardsFunc()
+  inventoryPanelFunc()
+  </script>
+</body>
+
+</html>
